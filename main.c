@@ -24,8 +24,14 @@ GPIOA->PUPDR &= ~(3U << (5 * 2));
 while (1) {
     // Atomic pin control via BSRR
     GPIOA->BSRR = (1U << 5);        // Turn LED on
+    delay_ms(100);
+    GPIOA->BSRR = (1U << (5 + 16)); // Turn LED off
+    delay_ms(100);
+
+    // Atomic pin control via BSRR
+    GPIOA->BSRR = (1U << 5);        // Turn LED on
     delay_ms(500);
     GPIOA->BSRR = (1U << (5 + 16)); // Turn LED off
-    delay_ms(500);
+    delay_ms(1000);
 }
 }
